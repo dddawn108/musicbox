@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐盲盒 Vol.001 - 千禧回忆杀</title>
+<style>
+  :root {
+    --bg: #FFF8F0;
+    --card-bg: #FFFFFF;
+    --text: #2D1B0E;
+    --text-secondary: #8B7355;
+    --orange: #FF6B35;
+    --pink: #FF3B8B;
+    --yellow: #FFD60A;
+    --cream: #FFF0E0;
+    --gray: #C4B5A5;
+    --light-gray: #E8DDD0;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F5F0EB;
+    display: flex;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 375px;
+    background: linear-gradient(180deg, #FFF3E0 0%, #FFF8F0 15%, #FFF0E0 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ==================== 1. 顶部玩法介绍 ==================== */
+  .intro-hero {
+    padding: 36px 24px 28px;
+    text-align: center;
+    background: linear-gradient(180deg, #FFE8D0 0%, #FFF3E0 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .intro-hero::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,107,53,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .intro-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255,214,10,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .intro-content { position: relative; z-index: 1; }
+
+  .brand-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .intro-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #2D1B0E;
+    line-height: 1.4;
+    letter-spacing: 1px;
+  }
+
+  .intro-title .hl {
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .intro-desc {
+    font-size: 13px;
+    color: #8B7355;
+    margin-top: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+
+  .intro-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .intro-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .intro-step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .intro-step-label {
+    font-size: 10px;
+    color: #8B7355;
+    font-weight: 600;
+  }
+
+  .intro-step-arrow {
+    color: #C4B5A5;
+    font-size: 14px;
+    margin-top: -8px;
+  }
+
+  /* ==================== 2. 盲盒解锁区 ==================== */
+  .unlock-area {
+    padding: 20px 24px 28px;
+    text-align: center;
+  }
+
+  .mystery-box {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #FFD60A, #FF6B35);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 900;
+    color: #2D1B0E;
+    box-shadow: 0 10px 30px rgba(255,107,53,0.35);
+    position: relative;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+
+  .mystery-box:active { transform: scale(0.95); }
+
+  .mystery-box .spark {
+    position: absolute;
+    font-size: 14px;
+  }
+  .mystery-box .spark:nth-child(1) { top: -6px; left: -6px; }
+  .mystery-box .spark:nth-child(2) { top: -10px; right: -10px; }
+  .mystery-box .spark:nth-child(3) { bottom: -8px; right: -4px; }
+  .mystery-box .spark:nth-child(4) { bottom: -6px; left: -8px; }
+
+  .unlock-hint {
+    font-size: 13px;
+    color: #8B7355;
+    margin-bottom: 16px;
+  }
+
+  .unlock-clues {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .unlock-clue {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #E8DDD0;
+    color: #C4B5A5;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 48px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    color: white;
+    box-shadow: 0 6px 20px rgba(255,107,53,0.3);
+  }
+
+  .btn-outline {
+    background: white;
+    color: #FF6B35;
+    border: 2px solid #FF6B35;
+  }
+
+  .btn-block {
+    display: block;
+    width: 100%;
+  }
+
+  /* ==================== 3. 答题区（横向滑动） ==================== */
+  .quiz-section {
+    margin: 0 16px 20px;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .quiz-header {
+    padding: 16px 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .quiz-section-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #8B7355;
+    letter-spacing: 2px;
+  }
+
+  .quiz-progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .quiz-progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E8DDD0;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .quiz-progress-dot.active { background: #FF6B35; }
+  .quiz-progress-dot.done { background: #FFB088; }
+
+  .quiz-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 16px 0 0;
+  }
+
+  .quiz-scroll::-webkit-scrollbar { display: none; }
+
+  .quiz-card {
+    min-width: 100%;
+    scroll-snap-align: start;
+    padding: 0 20px 8px;
+    flex-shrink: 0;
+  }
+
+  .quiz-card-num {
+    font-size: 11px;
+    color: #8B7355;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .quiz-card-q {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2D1B0E;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #FFF8F0;
+    border: 1.5px solid #E8DDD0;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #2D1B0E;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .quiz-opt:active { background: #FFF0E0; border-color: #FF6B35; }
+
+  .quiz-opt .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #FFF0E0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FF6B35;
+    flex-shrink: 0;
+  }
+
+  .quiz-opt.correct {
+    background: #FFF5EC;
+    border-color: #FF6B35;
+  }
+
+  .quiz-opt.correct .opt-letter {
+    background: #FF6B35;
+    color: white;
+  }
+
+  /* 答题反馈提示 */
+  .quiz-feedback {
+    text-align: center;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #FFF5EC, #FFE8D5);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF6B35;
+    line-height: 1.5;
+  }
+
+  .quiz-feedback .emoji {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .quiz-swipe-hint {
+    text-align: center;
+    padding: 0 20px 16px;
+    font-size: 11px;
+    color: #C4B5A5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .quiz-swipe-hint .arrow {
+    display: inline-block;
+    animation: swipeHint 1.5s ease-in-out infinite;
+  }
+
+  @keyframes swipeHint {
+    0%, 100% { transform: translateX(0); opacity: 0.4; }
+    50% { transform: translateX(6px); opacity: 1; }
+  }
+
+  .quiz-skip {
+    text-align: center;
+    padding: 0 20px 16px;
+    font-size: 12px;
+    color: #C4B5A5;
+  }
+
+  /* ==================== 4. 关键词揭晓 + 歌单预览 ==================== */
+  .reveal-section {
+    padding: 20px 24px 24px;
+    text-align: center;
+  }
+
+  .reveal-title {
+    font-size: 13px;
+    color: #8B7355;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .keywords-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .keyword-badge {
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 22px;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.25);
+  }
+
+  .playlist-preview {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    text-align: left;
+  }
+
+  .playlist-preview-cover {
+    height: 160px;
+    background: linear-gradient(135deg, #FF6B35 0%, #FF3B8B 50%, #FFD60A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .playlist-preview-cover-text {
+    text-align: center;
+    color: white;
+    position: relative;
+    z-index: 1;
+  }
+
+  .playlist-preview-cover-text .emoji {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .playlist-preview-cover-text .title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .playlist-preview-info {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .playlist-preview-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #2D1B0E;
+    margin-bottom: 4px;
+  }
+
+  .playlist-preview-meta {
+    font-size: 12px;
+    color: #8B7355;
+    margin-bottom: 14px;
+  }
+
+  .btn-listen {
+    display: inline-block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(255,107,53,0.3);
+    text-align: center;
+  }
+
+  /* ==================== 5. 盲盒地图（可展开/收起） ==================== */
+  .map-section {
+    padding: 24px 20px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .section-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF6B35;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #8B7355;
+    letter-spacing: 2px;
+  }
+
+  .section-title-right {
+    margin-left: auto;
+    font-size: 11px;
+    color: #C4B5A5;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  /* 展开按钮 */
+  .map-expand-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 14px;
+    background: white;
+    border: 1.5px dashed #E8DDD0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FF6B35;
+    transition: all 0.2s;
+  }
+
+  .map-expand-btn:active { background: #FFF8F0; }
+
+  .map-expand-btn .arrow-icon {
+    display: inline-block;
+    transition: transform 0.3s;
+    font-size: 12px;
+  }
+
+  .map-expand-btn.expanded .arrow-icon {
+    transform: rotate(180deg);
+  }
+
+  .map-expand-hint {
+    font-size: 11px;
+    color: #C4B5A5;
+    margin-top: 4px;
+  }
+
+  /* 地图主体（可折叠） */
+  .blindbox-map {
+    display: none;
+    background: #FFF8F0;
+    border-radius: var(--radius);
+    padding: 28px 16px 28px;
+    margin-top: 12px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #E8DDD0;
+  }
+
+  .blindbox-map.show { display: block; }
+
+  /* 地图背景纹理 */
+  .blindbox-map::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      /* 模糊色块模拟地形 */
+      radial-gradient(ellipse at 20% 30%, rgba(255,107,53,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 20%, rgba(255,59,139,0.04) 0%, transparent 45%),
+      radial-gradient(ellipse at 60% 70%, rgba(255,214,10,0.05) 0%, transparent 40%),
+      radial-gradient(ellipse at 25% 75%, rgba(255,107,53,0.03) 0%, transparent 35%);
+    pointer-events: none;
+  }
+
+  /* 地图网格线 */
+  .map-grid {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+  }
+
+  .map-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    z-index: 1;
+  }
+
+  /* SVG连线 */
+  .map-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .map-node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.2s;
+  }
+
+  .map-node:active { transform: scale(1.1); }
+
+  .map-node-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: white;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .map-node-circle.collected {
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    box-shadow: 0 4px 14px rgba(255,107,53,0.3);
+  }
+
+  .map-node-circle.current {
+    box-shadow: 0 0 0 5px rgba(255,107,53,0.12);
+  }
+
+  .map-node-circle.uncollected {
+    background: #E8DDD0;
+    color: #C4B5A5;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .map-node-label {
+    font-size: 10px;
+    color: #2D1B0E;
+    font-weight: 600;
+    text-align: center;
+    max-width: 60px;
+    line-height: 1.3;
+  }
+
+  .map-node-label.dim { color: #C4B5A5; }
+
+  .map-node-pin {
+    position: absolute;
+    bottom: -6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FF6B35;
+    opacity: 0.5;
+  }
+
+  /* 地图弹窗 */
+  .map-popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .map-popup-overlay.show { display: flex; }
+
+  .map-popup {
+    width: 300px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  .map-popup-cover {
+    height: 140px;
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B, #FFD60A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 44px;
+    color: white;
+  }
+
+  .map-popup-body { padding: 20px; }
+
+  .map-popup-vol {
+    font-size: 11px;
+    color: #8B7355;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .map-popup-theme {
+    font-size: 18px;
+    font-weight: 900;
+    color: #2D1B0E;
+    margin-bottom: 8px;
+  }
+
+  .map-popup-kws {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .map-popup-kw {
+    background: #FFF0E0;
+    color: #FF6B35;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .map-popup-stats {
+    font-size: 12px;
+    color: #8B7355;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .map-popup-link {
+    display: inline-block;
+    padding: 10px 32px;
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    color: white;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+
+  .map-popup-close {
+    display: block;
+    margin: 10px auto 0;
+    background: none;
+    border: none;
+    color: #C4B5A5;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  /* ==================== 6. 投票区（恢复原版完整关键词） ==================== */
+  .vote-section {
+    padding: 24px 20px;
+  }
+
+  .vote-header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .vote-main-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #2D1B0E;
+    margin-bottom: 4px;
+  }
+
+  .vote-sub {
+    font-size: 12px;
+    color: #8B7355;
+  }
+
+  .vote-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .vote-tag {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    background: white;
+    color: #2D1B0E;
+    border: 1.5px solid #E8DDD0;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .vote-tag:active {
+    background: #FFF0E0;
+    border-color: #FF6B35;
+  }
+
+  .vote-tag.selected {
+    background: linear-gradient(135deg, #FFF0E0, #FFE8D5);
+    border-color: #FF6B35;
+    color: #FF6B35;
+  }
+
+  .vote-disclaimer {
+    text-align: center;
+    font-size: 11px;
+    color: #C4B5A5;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+
+  /* ==================== 7. 排行榜 ==================== */
+  .rank-section {
+    margin: 0 16px 20px;
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .rank-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .rank-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2D1B0E;
+  }
+
+  .rank-note {
+    font-size: 10px;
+    color: #C4B5A5;
+    margin-bottom: 14px;
+    padding: 6px 10px;
+    background: #FFF8F0;
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+
+  .rank-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #FFF8F0;
+    border-radius: 10px;
+  }
+
+  .rank-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .rank-num.gold { background: linear-gradient(135deg, #FFD60A, #FF6B35); color: white; }
+  .rank-num.silver { background: #C4B5A5; color: white; }
+  .rank-num.bronze { background: #D4A574; color: white; }
+  .rank-num.normal { background: #F5F0EB; color: #8B7355; }
+
+  .rank-kw { flex: 1; font-size: 14px; font-weight: 600; color: #2D1B0E; }
+  .rank-votes { font-size: 11px; color: #8B7355; }
+
+  .rank-friend-tag {
+    font-size: 10px;
+    background: #FFF0E0;
+    color: #FF6B35;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .friend-vote-area {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #F5F0EB;
+  }
+
+  .friend-vote-title {
+    font-size: 13px;
+    color: #8B7355;
+    margin-bottom: 10px;
+  }
+
+  .friend-vote-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFF8F0;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    color: #2D1B0E;
+    margin-right: 8px;
+    margin-bottom: 6px;
+  }
+
+  .friend-vote-item .match-tag {
+    font-size: 10px;
+    background: #FFE0C0;
+    color: #FF6B35;
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  /* ==================== 分隔线 ==================== */
+  .divider {
+    margin: 0 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #E8DDD0, transparent);
+  }
+
+  /* ==================== 8. 分享卡片 ==================== */
+  .share-preview {
+    margin: 0 20px 16px;
+    background: linear-gradient(160deg, #2D1B0E 0%, #4A2C17 50%, #2D1B0E 100%);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .share-preview::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255,107,53,0.4) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .share-preview::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255,214,10,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .share-inner { position: relative; z-index: 1; }
+
+  .share-vol {
+    font-size: 10px;
+    opacity: 0.5;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .share-theme {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 12px;
+  }
+
+  .share-kws {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .share-kw {
+    background: rgba(255,255,255,0.12);
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .share-cover-placeholder {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B, #FFD60A);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+
+  .share-lyric {
+    font-size: 14px;
+    opacity: 0.8;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .share-stats {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .share-stat-val {
+    font-size: 18px;
+    font-weight: 900;
+    color: #FFD60A;
+  }
+
+  .share-stat-label {
+    font-size: 10px;
+    opacity: 0.4;
+    margin-top: 2px;
+  }
+
+  .share-scarcity {
+    font-size: 11px;
+    opacity: 0.4;
+  }
+
+  /* ==================== 底部操作区 ==================== */
+  .bottom-actions {
+    padding: 0 20px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-full {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .btn-full.primary {
+    background: linear-gradient(135deg, #FF6B35, #FF3B8B);
+    color: white;
+    box-shadow: 0 6px 20px rgba(255,107,53,0.3);
+  }
+
+  .btn-full.outline {
+    background: white;
+    color: #FF6B35;
+    border: 2px solid #FF6B35;
+  }
+
+  .footer-note {
+    text-align: center;
+    padding: 0 20px 40px;
+    font-size: 11px;
+    color: #C4B5A5;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ==================== 1. 顶部：玩法介绍 ==================== -->
+  <div class="intro-hero">
+    <div class="intro-content">
+      <div class="brand-tag">云村出品 · 音乐盲盒</div>
+      <div class="intro-title">
+        拆开未知<br><span class="hl">遇见你的下一首</span>
+      </div>
+      <div class="intro-desc">
+        每月一期神秘歌单，回答趣味问题<br>解锁关键词，揭开本期盲盒主题
+      </div>
+      <div class="intro-steps">
+        <div class="intro-step">
+          <div class="intro-step-icon">❓</div>
+          <div class="intro-step-label">答题</div>
+        </div>
+        <span class="intro-step-arrow">→</span>
+        <div class="intro-step">
+          <div class="intro-step-icon">🔑</div>
+          <div class="intro-step-label">解锁</div>
+        </div>
+        <span class="intro-step-arrow">→</span>
+        <div class="intro-step">
+          <div class="intro-step-icon">🎧</div>
+          <div class="intro-step-label">听歌</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 盲盒解锁按钮区 ==================== -->
+  <div class="unlock-area">
+    <div class="mystery-box">
+      <span class="spark">✨</span>
+      <span class="spark">⭐</span>
+      <span class="spark">💫</span>
+      <span class="spark">✨</span>
+      ?
+    </div>
+    <div class="unlock-hint">Vol.001 · 本期盲盒等你来拆</div>
+    <div class="unlock-clues">
+      <span class="unlock-clue">???</span>
+      <span class="unlock-clue">???</span>
+      <span class="unlock-clue">???</span>
+    </div>
+    <button class="btn btn-primary">🎁 解锁本期盲盒</button>
+  </div>
+
+  <!-- ==================== 3. 答题区（横向滑动 + 答题反馈） ==================== -->
+  <div class="quiz-section">
+    <div class="quiz-header">
+      <span class="quiz-section-label">答题解锁</span>
+      <div class="quiz-progress-dots">
+        <span class="quiz-progress-dot active"></span>
+        <span class="quiz-progress-dot"></span>
+        <span class="quiz-progress-dot"></span>
+      </div>
+    </div>
+
+    <div class="quiz-scroll">
+      <!-- 第1题 -->
+      <div class="quiz-card">
+        <div class="quiz-card-num">第 1/3 题</div>
+        <div class="quiz-card-q">以下哪张专辑<strong>不是</strong>陶喆的作品？</div>
+        <div class="quiz-options">
+          <div class="quiz-opt"><span class="opt-letter">A</span>《黑色柳丁》</div>
+          <div class="quiz-opt"><span class="opt-letter">B</span>《太平盛世》</div>
+          <div class="quiz-opt correct"><span class="opt-letter">C</span>《盖世英雄》</div>
+          <div class="quiz-opt"><span class="opt-letter">D</span>《David Tao》</div>
+        </div>
+        <div class="quiz-feedback">
+          <span class="emoji">🎯</span>
+          一眼识破！<strong>《盖世英雄》</strong>是王力宏的专辑<br>你果然是华语乐坛十级学者！
+        </div>
+      </div>
+
+      <!-- 第2题 -->
+      <div class="quiz-card">
+        <div class="quiz-card-num">第 2/3 题</div>
+        <div class="quiz-card-q">「你是电，你是光，你是唯一的神话」出自？</div>
+        <div class="quiz-options">
+          <div class="quiz-opt correct"><span class="opt-letter">A</span>《Super Star》</div>
+          <div class="quiz-opt"><span class="opt-letter">B</span>《中国话》</div>
+          <div class="quiz-opt"><span class="opt-letter">C</span>《恋人未满》</div>
+          <div class="quiz-opt"><span class="opt-letter">D</span>《美丽新世界》</div>
+        </div>
+        <div class="quiz-feedback">
+          <span class="emoji">💿</span>
+          S.H.E的<strong>《Super Star》</strong>！<br>DNA动了没？前奏一响全班大合唱！
+        </div>
+      </div>
+
+      <!-- 第3题 -->
+      <div class="quiz-card">
+        <div class="quiz-card-num">第 3/3 题</div>
+        <div class="quiz-card-q">你的MP3里存的第一首歌，最可能是谁的？</div>
+        <div class="quiz-options">
+          <div class="quiz-opt"><span class="opt-letter">A</span>陶喆</div>
+          <div class="quiz-opt"><span class="opt-letter">B</span>林俊杰</div>
+          <div class="quiz-opt"><span class="opt-letter">C</span>S.H.E</div>
+          <div class="quiz-opt"><span class="opt-letter">D</span>记不清了，但都是青春</div>
+        </div>
+        <div class="quiz-feedback">
+          <span class="emoji">📼</span>
+          无论选了谁，那都是你的<strong>青春BGM</strong><br>关键词已全部集齐，盲盒开启！
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-swipe-hint">
+      <span class="arrow">←</span> 左右滑动切换题目 <span class="arrow">→</span>
+    </div>
+    <div class="quiz-skip">答错不拦截，也可直接跳过</div>
+  </div>
+
+  <!-- ==================== 4. 关键词揭晓 + 歌单预览 ==================== -->
+  <div class="reveal-section">
+    <div class="reveal-title">🎉 关键词已集齐，盲盒揭晓！</div>
+
+    <div class="keywords-row">
+      <span class="keyword-badge">MP3</span>
+      <span class="keyword-badge">千禧年</span>
+      <span class="keyword-badge">青春</span>
+    </div>
+
+    <div class="playlist-preview">
+      <div class="playlist-preview-cover">
+        <div class="playlist-preview-cover-text">
+          <span class="emoji">📻</span>
+          <span class="title">千禧回忆杀</span>
+        </div>
+      </div>
+      <div class="playlist-preview-info">
+        <div class="playlist-preview-name">🎧 千禧回忆杀 · 华语经典特辑</div>
+        <div class="playlist-preview-meta">25首 · 播放量 1280万 · 收藏 86万</div>
+        <button class="btn-listen">点击收听歌单</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ==================== 5. 盲盒地图（折叠展开） ==================== -->
+  <div class="map-section">
+    <div class="section-head">
+      <span class="section-dot"></span>
+      <span class="section-title">我的盲盒地图</span>
+      <span class="section-title-right">已收集 3/12</span>
+    </div>
+
+    <button class="map-expand-btn" id="mapExpandBtn" onclick="toggleMap()">
+      🗺 查看我的盲盒收集地图 <span class="arrow-icon">▾</span>
+    </button>
+    <div class="map-expand-hint" style="text-align:center; margin-top:4px;">
+      点击已收集节点，回顾往期盲盒
+    </div>
+
+    <div class="blindbox-map" id="blindboxMap">
+      <div class="map-container">
+        <!-- SVG曲折连线 - 路线图风格 -->
+        <svg class="map-lines" viewBox="0 0 335 280" preserveAspectRatio="none">
+          <!-- 已解锁路线：Vol.001 → Vol.002（实线，略曲折） -->
+          <path d="M 72 60 C 100 70, 130 45, 165 55 C 185 60, 195 75, 220 55" 
+                stroke="#FFB088" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          
+          <!-- 待解锁路线：Vol.002 → Vol.003（虚线，曲折） -->
+          <path d="M 240 65 C 255 75, 260 100, 280 105 C 290 108, 295 100, 300 115" 
+                stroke="#E8DDD0" stroke-width="2" fill="none" stroke-dasharray="8,5" stroke-linecap="round"/>
+          
+          <!-- 待解锁路线：Vol.003 → Vol.004（虚线，曲折） -->
+          <path d="M 285 135 C 270 155, 255 165, 240 175 C 225 185, 210 190, 195 195" 
+                stroke="#E8DDD0" stroke-width="2" fill="none" stroke-dasharray="8,5" stroke-linecap="round"/>
+          
+          <!-- 待解锁路线：Vol.004 → Vol.005（虚线，曲折） -->
+          <path d="M 175 200 C 145 205, 120 195, 100 190 C 80 185, 65 180, 55 195" 
+                stroke="#E8DDD0" stroke-width="2" fill="none" stroke-dasharray="8,5" stroke-linecap="round"/>
+          
+          <!-- 待解锁路线：Vol.005 → Vol.006（虚线，曲折） -->
+          <path d="M 65 210 C 80 230, 120 235, 160 240 C 195 245, 220 250, 235 245" 
+                stroke="#E8DDD0" stroke-width="2" fill="none" stroke-dasharray="8,5" stroke-linecap="round"/>
+
+          <!-- 交叉路线（淡化，增加地图感） -->
+          <path d="M 85 70 C 130 90, 200 60, 260 90" 
+                stroke="rgba(255,176,136,0.15)" stroke-width="1.5" fill="none" stroke-dasharray="5,10" stroke-linecap="round"/>
+          <path d="M 230 70 C 200 120, 140 170, 80 190" 
+                stroke="rgba(232,221,208,0.25)" stroke-width="1.5" fill="none" stroke-dasharray="5,10" stroke-linecap="round"/>
+          <path d="M 275 150 C 230 170, 180 175, 120 195" 
+                stroke="rgba(232,221,208,0.25)" stroke-width="1.5" fill="none" stroke-dasharray="5,10" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 地图节点 -->
+        <!-- Vol.001 - 已收集（当前）左上 -->
+        <div class="map-node" style="top:30px; left:48px;" onclick="openMapPopup('001', '千禧回忆杀', ['MP3', '千禧年', '青春'], '2026.07', '12,847人解锁')">
+          <div class="map-node-circle collected current">001</div>
+          <div class="map-node-label">千禧年</div>
+        </div>
+
+        <!-- Vol.002 - 未收集 右上 -->
+        <div class="map-node" style="top:22px; left:198px;">
+          <div class="map-node-circle uncollected">?</div>
+          <div class="map-node-label dim">待解锁</div>
+        </div>
+
+        <!-- Vol.003 - 未收集 右上偏下 -->
+        <div class="map-node" style="top:90px; left:278px;">
+          <div class="map-node-circle uncollected">?</div>
+          <div class="map-node-label dim">待解锁</div>
+        </div>
+
+        <!-- Vol.004 - 未收集 中下偏右 -->
+        <div class="map-node" style="top:165px; left:195px;">
+          <div class="map-node-circle uncollected">?</div>
+          <div class="map-node-label dim">待解锁</div>
+        </div>
+
+        <!-- Vol.005 - 未收集 左下 -->
+        <div class="map-node" style="top:165px; left:30px;">
+          <div class="map-node-circle uncollected">?</div>
+          <div class="map-node-label dim">待解锁</div>
+        </div>
+
+        <!-- Vol.006 - 未收集 右下 -->
+        <div class="map-node" style="top:215px; left:215px;">
+          <div class="map-node-circle uncollected">?</div>
+          <div class="map-node-label dim">待解锁</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ==================== 6. 投票区（原版完整关键词） ==================== -->
+  <div class="vote-section">
+    <div class="section-head">
+      <span class="section-dot"></span>
+      <span class="section-title">下期盲盒，由你决定</span>
+    </div>
+
+    <div class="vote-sub" style="text-align:center; margin-bottom:16px;">
+      选出你希望出现的3-5个关键词，为下期盲盒许愿
+    </div>
+
+    <div class="vote-tags">
+      <span class="vote-tag">深夜便利店</span>
+      <span class="vote-tag">雨天通勤</span>
+      <span class="vote-tag">凌晨两点</span>
+      <span class="vote-tag selected">90年代港乐</span>
+      <span class="vote-tag">放学后的教室</span>
+      <span class="vote-tag selected">emo拯救计划</span>
+      <span class="vote-tag">末班地铁</span>
+      <span class="vote-tag">Y2K舞曲</span>
+      <span class="vote-tag">暗恋进行时</span>
+      <span class="vote-tag selected">一个人的狂欢</span>
+      <span class="vote-tag">华语R&B黄金年代</span>
+      <span class="vote-tag">夏日海边</span>
+      <span class="vote-tag">失眠飞行</span>
+      <span class="vote-tag">校园民谣</span>
+      <span class="vote-tag">失恋自救指南</span>
+      <span class="vote-tag">毕业季限定</span>
+      <span class="vote-tag">深夜厨房</span>
+      <span class="vote-tag">独立摇滚新浪潮</span>
+      <span class="vote-tag">夏日恋爱物语</span>
+      <span class="vote-tag">秋天第一首情歌</span>
+    </div>
+
+    <div class="vote-disclaimer">
+      ※ 最终选题由编辑从得票TOP6中精选，确保最佳盲盒体验
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ==================== 7. 排行榜 ==================== -->
+  <div class="rank-section">
+    <div class="rank-header">
+      <span class="rank-title">🏆 实时排行榜 TOP6</span>
+    </div>
+    <div class="rank-note">
+      ⓘ 投票截止后公布最终排名。编辑将从TOP6中精选3个作为下期关键词。排行榜每30分钟更新一次。
+    </div>
+    <div class="rank-list">
+      <div class="rank-item">
+        <span class="rank-num gold">1</span>
+        <span class="rank-kw">90年代港乐</span>
+        <span class="rank-votes">8,432票</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num silver">2</span>
+        <span class="rank-kw">深夜便利店</span>
+        <span class="rank-votes">7,156票</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num bronze">3</span>
+        <span class="rank-kw">emo拯救计划</span>
+        <span class="rank-votes">6,891票</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num normal">4</span>
+        <span class="rank-kw">失恋自救指南</span>
+        <span class="rank-votes">5,432票</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num normal">5</span>
+        <span class="rank-kw">凌晨两点</span>
+        <span class="rank-votes">4,987票</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num normal">6</span>
+        <span class="rank-kw">一个人的狂欢</span>
+        <span class="rank-votes">4,520票</span>
+      </div>
+    </div>
+
+    <div class="friend-vote-area">
+      <div class="friend-vote-title">👥 你的好友也在投票</div>
+      <div>
+        <span class="friend-vote-item">
+          👤 阿明 · 深夜便利店 <span class="match-tag">品味契合</span>
+        </span>
+        <span class="friend-vote-item">
+          👤 小雅 · 90年代港乐
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ==================== 8. 分享卡片 ==================== -->
+  <div class="share-preview">
+    <div class="share-inner">
+      <div class="share-vol">VOL.001 · 音乐盲盒</div>
+      <div class="share-theme">— 千禧回忆杀 —</div>
+      <div class="share-kws">
+        <span class="share-kw">MP3</span>
+        <span class="share-kw">千禧年</span>
+        <span class="share-kw">青春</span>
+      </div>
+      <div class="share-cover-placeholder">🎶</div>
+      <div class="share-lyric">
+        「I love you 无法不爱你 baby<br>说你也爱我」
+      </div>
+      <div class="share-stats">
+        <div>
+          <div class="share-stat-val">2分18秒</div>
+          <div class="share-stat-label">解锁用时</div>
+        </div>
+        <div>
+          <div class="share-stat-val">第12,847位</div>
+          <div class="share-stat-label">全国解锁者</div>
+        </div>
+      </div>
+      <div class="share-scarcity">本期限量解锁 · 目前已解锁 12,847 人</div>
+    </div>
+  </div>
+
+  <!-- ==================== 底部按钮 ==================== -->
+  <div class="bottom-actions">
+    <button class="btn-full primary">📤 生成专属盲盒卡片，分享好友</button>
+    <button class="btn-full outline">🎧 在网易云音乐收听完整歌单</button>
+  </div>
+
+  <div class="footer-note">
+    「音乐盲盒」每月一期 · 发现你的未知好歌<br>
+    网易云音乐 · 云村出品
+  </div>
+
+</div>
+
+<!-- ==================== 地图弹窗 ==================== -->
+<div class="map-popup-overlay" id="mapPopupOverlay" onclick="closeMapPopup(event)">
+  <div class="map-popup" onclick="event.stopPropagation()">
+    <div class="map-popup-cover" id="popupCover">🎶</div>
+    <div class="map-popup-body">
+      <div class="map-popup-vol" id="popupVol">Vol.001</div>
+      <div class="map-popup-theme" id="popupTheme">千禧回忆杀</div>
+      <div class="map-popup-kws" id="popupKws"></div>
+      <div class="map-popup-stats" id="popupStats"></div>
+      <button class="map-popup-link">🎧 点击收听完整歌单</button>
+      <button class="map-popup-close" onclick="document.getElementById('mapPopupOverlay').classList.remove('show')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleMap() {
+    var map = document.getElementById('blindboxMap');
+    var btn = document.getElementById('mapExpandBtn');
+    map.classList.toggle('show');
+    btn.classList.toggle('expanded');
+  }
+
+  function openMapPopup(vol, theme, kws, date, stats) {
+    document.getElementById('popupVol').textContent = 'Vol.' + vol;
+    document.getElementById('popupTheme').textContent = theme;
+    document.getElementById('popupKws').innerHTML = kws.map(function(k) {
+      return '<span class="map-popup-kw">' + k + '</span>';
+    }).join('');
+    document.getElementById('popupStats').textContent =
+      '上线时间：' + date + ' · ' + stats;
+    document.getElementById('mapPopupOverlay').classList.add('show');
+  }
+
+  function closeMapPopup(e) {
+    if (e.target === document.getElementById('mapPopupOverlay')) {
+      document.getElementById('mapPopupOverlay').classList.remove('show');
+    }
+  }
+</script>
+
+</body>
+</html>
